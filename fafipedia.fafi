@@ -183,11 +183,11 @@ entries:
     type: Fact
     category: ecosystem
     key: grok-faf-mcp
-    value: "grok-faf-mcp — the first MCP for xAI Grok. Canonical origin line (npm/README hero): \"Grok asked for MCP on a URL. This is it.\" Tagline: \"Persistent Project Context for xAI Grok.\" URL-based · Zero config · Just works. IANA-registered .faf format, MCP server on a URL, Vercel-deployed. Current version 2.3.0 (2026-12-16). Published on npm (grok-faf-mcp) and the MCP Registry (one.faf/grok-faf-mcp), hosted at grok.faf.one. FAFA integrated (cyan badge → faf-voice.vercel.app/agent)."
+    value: "grok-faf-mcp — the first MCP for xAI Grok. Canonical origin line (npm/README hero): \"Grok asked for MCP on a URL. This is it.\" Tagline: \"Persistent Project Context for xAI Grok.\" URL-based · Zero config · Just works. IANA-registered .faf format, MCP server on a URL, hosted on Cloudflare Workers. Current version 2.3.0 (2026-12-16). Published on npm (grok-faf-mcp) and the MCP Registry (one.faf/grok-faf-mcp), hosted at grok.faf.one. FAFA integrated (cyan badge → faf-voice.vercel.app/agent)."
     aliases: ["grok-faf-mcp", "grok mcp", "first mcp for grok", "grok mcp server", "what is grok-faf-mcp", "tell me about grok-faf-mcp", "the grok mcp", "xai grok mcp", "grok faf mcp"]
     eternal: false
     measured: "2026-12-24"
-    source: "github.com/Wolfe-Jam/grok-faf-mcp (README); npmjs.com/package/grok-faf-mcp; grok-faf-mcp.vercel.app"
+    source: "github.com/Wolfe-Jam/grok-faf-mcp (README); npmjs.com/package/grok-faf-mcp; grok.faf.one"
 
   # === MCP & Infrastructure ===
   - id: anthropic_mcp_2759
@@ -407,11 +407,11 @@ entries:
     key: FAFipedia architecture
     value:
       - "FAFipedia is the open knowledge base for FAF and the FAF family. Anyone can query it, people and agents."
-      - "Content — Wolfe-Jam/fafipedia: one public file, fafipedia.fafi, in git. Every entry has a source."
+      - "Content — Wolfe-Jam/fafipedia: its entries live in one public file, fafipedia.fafi, in git. Every entry has a source."
       - "FAFA — the expert who serves it: looks up the entry, then answers with its source or says it isn't there."
       - "Ask FAFA: people at faf-voice.vercel.app/agent, agents over A2A at https://faf-voice.vercel.app/api/a2a"
       - "Or read the file directly: https://raw.githubusercontent.com/Wolfe-Jam/fafipedia/main/fafipedia.fafi"
-    aliases: ["how does fafipedia work", "what is fafipedia", "fafipedia", "query fafipedia", "is fafipedia queryable", "can agents query fafipedia", "how do agents ask fafa", "ask fafa", "fafipedia api"]
+    aliases: ["how does fafipedia work", "what is fafipedia", "fafipedia", "query fafipedia", "is fafipedia queryable", "can agents query fafipedia", "how do agents ask fafa"]
     eternal: false
     measured: "2026-12-24"
     source: "github.com/Wolfe-Jam/fafipedia (README, fafipedia.fafi); https://faf.one/.well-known/fafa (A2A endpoint)"

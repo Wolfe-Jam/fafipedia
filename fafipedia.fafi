@@ -28,17 +28,17 @@ entries:
     type: Fact
     category: format
     key: application/vnd.faf+yaml
-    value: "application/vnd.faf+yaml — IANA-registered media type for .faf, registered October 31, 2025. Same recognition class as application/pdf, application/json, application/xml. The first IANA-registered media type for AI context. Official Internet standard."
+    value: "application/vnd.faf+yaml — IANA-registered media type for .faf, registered October 30, 2025. Same recognition class as application/pdf, application/json, application/xml. The first IANA-registered media type for AI context. Official Internet standard."
     aliases: ["iana faf", "vnd.faf+yaml", "faf media type", "faf iana", "iana registration faf", "is faf iana registered", "faf standard"]
     eternal: true
-    registered: "2025-10-31"
+    registered: "2025-10-30"
     source: "IANA media-type registry (https://www.iana.org/assignments/media-types/application/vnd.faf+yaml)"
 
   - id: iana_fafm
     type: Fact
     category: format
     key: application/vnd.fafm+yaml
-    value: "application/vnd.fafm+yaml — IANA-registered media type for .fafm (Voice Memory Layer), registered May 13, 2026. Sister media type to vnd.faf+yaml. Carries persistent voice/agent memory across sessions and runtimes."
+    value: "application/vnd.fafm+yaml — IANA-registered media type for .fafm (FAF Memory format), registered May 13, 2026. Sister media type to vnd.faf+yaml. Carries persistent memory across sessions, devices and models. Voice Memory Layer (VML) is its voice profile."
     aliases: ["iana fafm", "vnd.fafm+yaml", "fafm media type", "fafm iana", "voice memory layer iana", "is fafm iana registered"]
     eternal: true
     registered: "2026-05-13"
@@ -61,7 +61,7 @@ entries:
     value:
       - "One foundation, six surfaces — the .faf format family:"
       - ".faf — Foundational Context Layer (FCL) — IANA application/vnd.faf+yaml (registered Oct 2025)"
-      - ".fafm — Voice Memory Layer (VML) — IANA application/vnd.fafm+yaml (registered May 2026)"
+      - ".fafm — FAF Memory format — IANA application/vnd.fafm+yaml (registered May 2026)"
       - ".fafb — Binary wire format (Rust) — family extension"
       - ".fafa — Agent Card — IANA application/vnd.fafa+yaml (registered 2026-06-26)"
       - ".fafg — Grid diagnostic surface (faf-grid, spec-prep) — family extension"
@@ -111,27 +111,30 @@ entries:
     type: Fact
     category: stack
     key: faf-cli commands
-    value: "faf-cli registers 35 commands (Bun runtime). Bare `faf` = `faf auto`. Commands: agents, ai, auto, bi-sync, check, clear, compile, conductor, context, convert, cursor, decompile, demo, drift, edit, export, formats, gemini, git, go, info, init, migrate, pro, recover, score, search, share, show, status, sync, taf, validate, wjttc, yolo. Run `faf --help` or `faf <cmd> --help` for usage."
+    value: "faf-cli 8.18.0 lists 39 commands (Bun runtime). Bare `faf` = `faf auto`. Commands: ai, auto, bench, card, cards, check, clear, compile, conductor, context, convert, decompile, demo, diff, dna, drift, edit, export, formats, git, go, hash, hooks, info, init, log, loop, memory, migrate, pro, refresh, score, search, server-card, share, show, sync, taf, wjttc. Run `faf --help` or `faf <cmd> --help` for usage."
     aliases: ["faf cli commands", "faf commands", "faf-cli commands", "list faf commands", "what commands does faf have", "cli command list", "faf command list", "how many faf commands"]
-    eternal: true
+    eternal: false
+    measured: "2026-12-24"
     source: "github.com/Wolfe-Jam/faf-cli (src/cli.ts registered commands)"
 
   - id: faf_mcp_tools
     type: Fact
     category: architecture
     key: faf mcp tools
-    value: "FAF MCP tool set (the *-faf-mcp FastMCP servers): validate_faf, score_faf, ask, cite, etch_memory, recall_memory. The FAFA agent surface also exposes fafipedia_query. Distinct from the MCP servers — see mcp_family."
+    value: "The tools in faf-agent-mcp, FAFA's MCP server: ask, cite, etch_memory, recall_memory, validate_faf, score_faf. In 0.1.4, validate_faf and score_faf point to faf-cli. The hosted FAFA also uses fafipedia_query. Distinct from the MCP servers — see mcp_family."
     aliases: ["faf mcp tools", "mcp tools", "list mcp tools", "what mcp tools", "faf agent tools", "fastmcp tools", "how many mcp tools"]
-    eternal: true
+    eternal: false
+    measured: "2026-12-24"
     source: "faf-agent (FastMCP tool set, CLAUDE.md); FAF-Voice direct-xai/api/grok-agent.js (fafipedia_query)"
 
   - id: faf_app_types
     type: Fact
     category: format
     key: faf app_type taxonomy
-    value: "FAF `app_type:` taxonomy (.faf slot; slot count scales by category). 19 types: about (0-slot, inherited badge), documentation, encyclopedia, cli, library, sdk, wasm, html, frontend, website, mobile, mcp, backend, fullstack, svelte, framework, mcpaas, saas, enterprise."
+    value: "FAF `app_type:` taxonomy (.faf slot; slot count scales by category). 30 types in faf-cli 8.18.0: jira, documentation, intent, encyclopedia, skills, agent-plugin, cli, skills-plugin, library, sdk, wasm, html, server-card, frontend, website, mobile, app, extension, mcp, mcp-database, mcp-stateless, backend, data-science, fullstack, svelte, framework, monorepo-root, mcpaas, saas, enterprise. About is a repo role, not an app_type."
     aliases: ["faf app types", "app types", "app_type", "application types", "project types", "what app types", "list app types", "how many app types"]
-    eternal: true
+    eternal: false
+    measured: "2026-12-24"
     source: "github.com/Wolfe-Jam/faf-cli (src/core/slots.ts APP_TYPE_CATEGORIES)"
 
   # Per-entity MCP entries RETIRED 2026-05-18 (SGH README-as-substrate
@@ -180,9 +183,10 @@ entries:
     type: Fact
     category: ecosystem
     key: grok-faf-mcp
-    value: "grok-faf-mcp — the first MCP for xAI Grok. Canonical origin line (npm/README hero): \"Grok asked for MCP on a URL. This is it.\" Tagline: \"Persistent Project Context for xAI Grok.\" URL-based · Zero config · Just works. IANA-registered .faf format, MCP server on a URL, Vercel-deployed. v1.3.1 shipped 2026-05-20 week (v1.3.0 milestone: \"hallmark online MCP — identity, measurement, doctrine\"). Five-surface distribution coherent at 1.3.1: npm (grok-faf-mcp) + MCP Registry (io.github.Wolfe-Jam/grok-faf-mcp) + GH Releases + GH Pages mirror + Vercel (grok-faf-mcp.vercel.app). FAFA integrated (cyan badge → faf-voice.vercel.app/agent)."
+    value: "grok-faf-mcp — the first MCP for xAI Grok. Canonical origin line (npm/README hero): \"Grok asked for MCP on a URL. This is it.\" Tagline: \"Persistent Project Context for xAI Grok.\" URL-based · Zero config · Just works. IANA-registered .faf format, MCP server on a URL, Vercel-deployed. Current version 2.3.0 (2026-12-16). Published on npm (grok-faf-mcp) and the MCP Registry (one.faf/grok-faf-mcp), hosted at grok.faf.one. FAFA integrated (cyan badge → faf-voice.vercel.app/agent)."
     aliases: ["grok-faf-mcp", "grok mcp", "first mcp for grok", "grok mcp server", "what is grok-faf-mcp", "tell me about grok-faf-mcp", "the grok mcp", "xai grok mcp", "grok faf mcp"]
-    eternal: true
+    eternal: false
+    measured: "2026-12-24"
     source: "github.com/Wolfe-Jam/grok-faf-mcp (README); npmjs.com/package/grok-faf-mcp; grok-faf-mcp.vercel.app"
 
   # === MCP & Infrastructure ===
@@ -190,7 +194,7 @@ entries:
     type: Fact
     category: ecosystem
     key: claude-faf-mcp
-    value: "Merged into official Model Context Protocol registry as PR #2759"
+    value: "claude-faf-mcp was merged into the official Model Context Protocol servers repo (modelcontextprotocol/servers) as PR #2759 on October 17, 2025."
     eternal: true
     source: "modelcontextprotocol/servers#2759"
 
@@ -224,7 +228,7 @@ entries:
     type: Procedure
     category: stack
     key: fastest way to add FAF to a project
-    value: "bunx faf — Bun, zero-install, fastest path. `faf` is shorthand for `faf-cli auto` (zero to 100% in one command). Alternatives: npx faf (npm, works everywhere); brew install faf-cli && faf (Homebrew)."
+    value: "bunx faf — Bun, zero-install, fastest path. `faf` is shorthand for `faf-cli auto`: it detects your stack, writes project.faf and scores it. `faf go` then asks for what only you know, to reach 100%. Alternatives: npx faf (npm, works everywhere); brew install wolfe-jam/faf/faf-cli && faf (Homebrew)."
     eternal: true
     source: "github.com/Wolfe-Jam/faf-cli (README — Install)"
 
@@ -243,7 +247,7 @@ entries:
     value:
       - "bunx faf — Bun, zero-install, fastest path"
       - "npx faf — npm, works everywhere"
-      - "brew install faf-cli && faf — Homebrew"
+      - "brew install wolfe-jam/faf/faf-cli && faf — Homebrew"
     eternal: true
     source: "github.com/Wolfe-Jam/faf-cli (README — Install)"
 
@@ -259,9 +263,10 @@ entries:
     type: Fact
     category: stack
     key: .fafb
-    value: "`.fafb` — FAF binary wire format. The machine-readable counterpart to YAML-readable `.faf`. Same data, machine-speed. Public surfaces: `faf-rust-sdk` v2 (crates.io) — parse / validate / score / FAFb binary in pure Rust. `faf-wasm-sdk` v2 (npm) — same engine compiled to WASM for browser / edge / Node / Bun. ZEPH (pure Zig → WASM) also validates `.fafb` natively. One spec, two language kernels, every runtime."
+    value: "`.fafb` — FAF binary wire format. The machine-readable counterpart to YAML-readable `.faf`. Same data, machine-speed. Public surfaces: `faf-rust-sdk` v3 (crates.io) — parse / validate / score / FAFb binary in pure Rust. `faf-wasm-sdk` v2 (npm) — same engine compiled to WASM for browser / edge / Node / Bun. ZEPH (pure Zig → WASM) also validates `.fafb` natively. One spec, two language kernels, every runtime."
     aliases: ["fafb", ".fafb", "what is fafb", "what is .fafb", "binary wire format", "faf binary", "faf-rust-sdk", "faf-wasm-sdk", "tell me about fafb", "rust faf sdk", "wasm faf sdk", "faf rust", "faf wasm"]
-    eternal: true
+    eternal: false
+    measured: "2026-12-24"
     source: "github.com/Wolfe-Jam/xai-faf-zeph (README, current public substrate); crates.io/crates/faf-rust-sdk; npmjs.com/package/faf-wasm-sdk"
 
   - id: zeph_runtime
@@ -342,7 +347,7 @@ entries:
     type: Fact
     category: stack
     key: how FAF scoring works
-    value: "FAF scores a .faf 0-100% on slot completeness. 100% = 🏆 Trophy = AI never has to guess. From v6.6, Trophy (100%) is the ONLY recommended target — 100% on the Foundational Context Layer is what makes the layers above (MD instructions, agents, AI tooling) work; sub-Trophy leaves gaps AI guesses on. Deterministic — same file, same score, every machine."
+    value: "FAF scores a .faf 0-100% on slot completeness. 100% = ✪ Trophy = AI never has to guess. From v6.6, Trophy (100%) is the ONLY recommended target — 100% on the Foundational Context Layer is what makes the layers above (MD instructions, agents, AI tooling) work; sub-Trophy leaves gaps AI guesses on. Deterministic — same file, same score, every machine."
     eternal: true
     source: "github.com/Wolfe-Jam/faf-cli (README — Scoring)"
 
@@ -359,13 +364,13 @@ entries:
     category: stack
     key: FAF tier system
     value:
-      - "🏆 Trophy — 100% — AI never has to guess"
+      - "✪ Trophy — 100% — AI never has to guess"
       - "★ Gold — 99%+ — 1 slot from Trophy"
       - "◆ Silver — 95%+ — close, keep going"
       - "◇ Bronze — 85%+ — interim, keep going"
       - "● Green — 70%+ — interim, keep going"
       - "● Yellow — 55%+ — AI flipping coins"
-      - "○ Red — <55% — AI working blind"
+      - "○ Red — 1–54% — AI working blind"
       - "♡ White — 0% — no context at all"
     eternal: true
     source: "github.com/Wolfe-Jam/faf-cli (README — Scoring); ~/FAF/cli/src/core/tiers.ts"

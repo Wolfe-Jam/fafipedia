@@ -388,7 +388,7 @@ entries:
     type: Fact
     category: agent
     key: FAFA persistent memory
-    value: "FAFA remembers across sessions via etch_memory / recall_memory tools backed by mcpaas.live. Ask her to remember a FAF-related fact; recall it in a later session. Memory survives sessions, devices, and model switches via the namepoint."
+    value: "FAFA remembers across sessions via etch_memory / recall_memory tools backed by mcpaas.live. Ask FAFA to remember a FAF-related fact; recall it in a later session. Memory survives sessions, devices, and model switches via the namepoint."
     eternal: true
     source: "FAF-Voice api/grok-agent.js; fafa-memory-deploy-order"
 
@@ -408,7 +408,7 @@ entries:
     value:
       - "FAFipedia is the open knowledge base for FAF and the FAF family. Anyone can query it, people and agents."
       - "Content — Wolfe-Jam/fafipedia: one public file, fafipedia.fafi, in git. Every entry has a source."
-      - "FAFA — the expert who serves it. She looks up the entry and answers with its source, or says she doesn't have it."
+      - "FAFA — the expert who serves it: looks up the entry, then answers with its source or says it isn't there."
       - "Ask FAFA: people at faf-voice.vercel.app/agent, agents over A2A at https://faf-voice.vercel.app/api/a2a"
       - "Or read the file directly: https://raw.githubusercontent.com/Wolfe-Jam/fafipedia/main/fafipedia.fafi"
     aliases: ["how does fafipedia work", "what is fafipedia", "fafipedia", "query fafipedia", "is fafipedia queryable", "can agents query fafipedia", "how do agents ask fafa", "ask fafa", "fafipedia api"]

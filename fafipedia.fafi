@@ -380,7 +380,7 @@ entries:
     type: Fact
     category: agent
     key: FAFA voice
-    value: "FAFA's voice is Grok Voice (xAI TTS, voice 'leo' — mellow male) by default, with a free per-visitor preview. After the preview it degrades gracefully to free browser SpeechSynthesis (still male, says the name correctly). Premium-first, graceful degrade — no hard paywall. Preview/cap limits are tunable config, not fixed facts."
+    value: "FAFA's voice is Grok Voice (xAI TTS) by default, with a free per-visitor preview. After the preview it degrades gracefully to free browser SpeechSynthesis. Premium-first, graceful degrade — no hard paywall. Preview/cap limits are tunable config, not fixed facts."
     eternal: true
     source: "FAF-Voice /api/fafa-tts.js; fafa-voice-tier-model doctrine"
 

@@ -28,7 +28,7 @@ entries:
     type: Fact
     category: format
     key: application/vnd.faf+yaml
-    value: "application/vnd.faf+yaml — IANA-registered media type for .faf, registered October 30, 2025. Same recognition class as application/pdf, application/json, application/xml. The first IANA-registered media type for AI context. Official Internet standard."
+    value: "application/vnd.faf+yaml — IANA-registered media type for .faf, registered October 30, 2025. Same recognition class as application/pdf, application/json, application/xml. The first IANA-registered media type for AI context. Officially registered with IANA."
     aliases: ["iana faf", "vnd.faf+yaml", "faf media type", "faf iana", "iana registration faf", "is faf iana registered", "faf standard"]
     eternal: true
     registered: "2025-10-30"
@@ -312,7 +312,7 @@ entries:
     type: Fact
     category: philosophy
     key: FAF is vROM for AI
-    value: "Canonical tagline. AI without FAF = RAM-only (re-explains every session, the 91% drift tax). AI with FAF = vROM + RAM (boots from a known state)."
+    value: "Canonical tagline. AI without FAF = RAM-only (re-explains every session, the drift tax). AI with FAF = vROM + RAM (boots from a known state)."
     eternal: true
     source: "FAF brand register"
 
@@ -406,14 +406,15 @@ entries:
     category: architecture
     key: FAFipedia architecture
     value:
-      - "Layer 1 — content: Wolfe-Jam/fafipedia (.fafi files, git-versioned source of truth)"
-      - "        │ ingested by"
-      - "Layer 2 — retrieval: Wolfe-Jam/xai-faf-rag (LAZY-RAG cache + Grok Collections)"
-      - "        │ consumed by"
-      - "Layer 3 — agents: FAFA + future FAF agents (pure consumers — never read files directly)"
-      - "Content authoritative, reviewable, portable. Agents query via the retrieval layer, never the files."
-    eternal: true
-    source: "fafipedia-vs-grokipedia-architecture doctrine"
+      - "FAFipedia is the open knowledge base for FAF and the FAF family. Anyone can query it, people and agents."
+      - "Content — Wolfe-Jam/fafipedia: one public file, fafipedia.fafi, in git. Every entry has a source."
+      - "FAFA — the expert who serves it. She looks up the entry and answers with its source, or says she doesn't have it."
+      - "Ask FAFA: people at faf-voice.vercel.app/agent, agents over A2A at https://faf-voice.vercel.app/api/a2a"
+      - "Or read the file directly: https://raw.githubusercontent.com/Wolfe-Jam/fafipedia/main/fafipedia.fafi"
+    aliases: ["how does fafipedia work", "what is fafipedia", "fafipedia", "query fafipedia", "is fafipedia queryable", "can agents query fafipedia", "how do agents ask fafa", "ask fafa", "fafipedia api"]
+    eternal: false
+    measured: "2026-12-24"
+    source: "github.com/Wolfe-Jam/fafipedia (README, fafipedia.fafi); https://faf.one/.well-known/fafa (A2A endpoint)"
 
   - id: fafipedia_vs_grokipedia
     type: Fact

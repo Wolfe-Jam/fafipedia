@@ -83,7 +83,7 @@ entries:
     type: Fact
     category: format
     key: what is .fafa
-    value: "A .fafa file is an agent's identity card. It says who the agent is, what it may do, and where to reach it. The usual file name is agent.fafa. It works alongside AGENTS.md, A2A Agent Cards and MCP server cards. See a live one at https://faf.one/.well-known/fafa."
+    value: "A .fafa file is an agent's identity card. It says who the agent is, what it may do, and where to reach it. The usual file name is agent.fafa. It works alongside AGENTS.md, which says how to work in a repo, and alongside A2A Agent Cards and MCP server cards. See a live one at https://faf.one/.well-known/fafa."
     aliases: ["fafa", "what is fafa", "agent card format", "agent.fafa", "fafa format", "what is the fafa format"]
     eternal: true
     source: "github.com/Wolfe-Jam/faf/AGENT-FORMAT.md; DOI 10.5281/zenodo.21951641"
@@ -295,7 +295,7 @@ entries:
     type: Fact
     category: agent
     key: FAFA
-    value: "FAFA is the FAF expert. Ask a question about FAF, and FAFA answers with the source, or says the answer isn't there. People can ask at faf.one/agent. To install FAFA, run uvx faf-agent-mcp."
+    value: "FAFA is the FAF expert. Ask a question about FAF, and FAFA answers with the source, or says the answer isn't there. Users can ask at faf.one/agent. To install FAFA, run uvx faf-agent-mcp."
     aliases: ["FAFA", "what is FAFA", "the voice of faf", "voice of faf", "tell me about FAFA", "fafa agent", "faf agent", "the faf agent"]
     eternal: true
     source: "github.com/Wolfe-Jam/FAF-Voice (README + ABOUT.md)"
@@ -425,10 +425,10 @@ entries:
     category: architecture
     key: FAFipedia architecture
     value:
-      - "FAFipedia is the open knowledge base for FAF and the FAF family. Anyone can query it, people and agents."
+      - "FAFipedia is the open knowledge base for FAF and the FAF family. Anyone can query it: users, devs, teams and agents."
       - "Content — Wolfe-Jam/fafipedia: its entries live in one public file, fafipedia.fafi, in git. Every entry has a source."
       - "FAFA — the expert who serves it: looks up the entry, then answers with its source or says it isn't there."
-      - "Ask FAFA: people at faf-voice.vercel.app/agent, agents over A2A at https://faf-voice.vercel.app/api/a2a"
+      - "Ask FAFA: users at faf-voice.vercel.app/agent, agents over A2A at https://faf-voice.vercel.app/api/a2a"
       - "Or read the file directly: https://raw.githubusercontent.com/Wolfe-Jam/fafipedia/main/fafipedia.fafi"
     aliases: ["how does fafipedia work", "what is fafipedia", "fafipedia", "query fafipedia", "is fafipedia queryable", "can agents query fafipedia", "how do agents ask fafa"]
     eternal: false
@@ -473,6 +473,100 @@ entries:
     eternal: true
     source: "github.com/Wolfe-Jam/faf (SPECIFICATION.md — faf_version + parser requirements)"
 
+  # === Common questions ===
+  - id: slots_33
+    type: Fact
+    category: format
+    key: "the 33 slots"
+    value: "A slot holds one fact AI needs about a project. A documentation repo has 9 slots, a library has 12, and the most complex apps can use all 33. Every project has its goal and the six W's. The rest are facts from the repo, such as its stack."
+    aliases: ["what are the slots", "how many slots", "33 slots", "what is a slot", "slots in a library"]
+    eternal: false
+    measured: "2026-12-26"
+    source: "github.com/Wolfe-Jam/faf/SPECIFICATION.md; github.com/Wolfe-Jam/faf-cli (src/core/slots.ts, app types: documentation 9, library 12, enterprise 33)"
+
+  - id: slotignored
+    type: Fact
+    category: format
+    key: "slotignored"
+    value: "slotignored means a slot doesn't apply to this type of project, so it doesn't count toward the score. A command-line tool isn't asked about its CSS framework, for example."
+    aliases: ["what does slotignored mean", "ignored slot", "slot does not apply"]
+    eternal: true
+    source: "github.com/Wolfe-Jam/faf/SPECIFICATION.md"
+
+  - id: six_ws
+    type: Fact
+    category: format
+    key: "the six W's"
+    value: "The six W's are who, what, why, where, when and how: who the project is for, what it is, why it exists, where it runs, when (its stage, and since when), and how it works. Code alone can't answer them all. AI can suggest the answers, and you confirm them."
+    aliases: ["6 Ws", "6Ws", "six ws", "who what why where when how", "human context"]
+    eternal: true
+    source: "github.com/Wolfe-Jam/faf/SPECIFICATION.md; github.com/Wolfe-Jam/faf-cli (docs/COMMANDS.md)"
+
+  - id: faf_go
+    type: Fact
+    category: stack
+    key: "faf go"
+    value: "faf go is a short interview about your project. It asks for the goal and the six W's, one at a time, and suggests answers from your repo. It records only what you confirm."
+    aliases: ["what does faf go do", "what is faf go", "fill the human slots", "the interview", "interview", "guided questions"]
+    eternal: true
+    source: "github.com/Wolfe-Jam/faf-cli (docs/COMMANDS.md)"
+
+  - id: birth_certificate
+    type: Fact
+    category: format
+    key: "birth certificate"
+    value: "A birth certificate records a project's first score, so you can see how far it has come. It is a file called .faf-dna. FAF creates it once, when project.faf is created. Commit it to git to keep it."
+    aliases: ["what is a birth certificate", "faf-dna", ".faf-dna", "first score", "birth score"]
+    eternal: true
+    source: "github.com/Wolfe-Jam/faf-cli (docs/COMMANDS.md)"
+
+  - id: project_faf_location
+    type: Fact
+    category: format
+    key: "where project.faf goes"
+    value: "project.faf goes in the main folder of your project, beside the README. There is one per project."
+    aliases: ["where does project.faf go", "where do i put project.faf", "project.faf location", "which folder"]
+    eternal: true
+    source: "github.com/Wolfe-Jam/faf/SPECIFICATION.md; github.com/Wolfe-Jam/faf-cli (README)"
+
+  - id: faf_licence
+    type: Fact
+    category: ecosystem
+    key: "FAF licence"
+    value: "The .faf format and faf-cli are open source, under the MIT licence. faf-cli is free."
+    aliases: ["license", "licence", "is faf free", "open source", "MIT", "how much does it cost"]
+    eternal: true
+    source: "github.com/Wolfe-Jam/faf (LICENSE); github.com/Wolfe-Jam/faf-cli (LICENSE)"
+
+  - id: faf_creator
+    type: Fact
+    category: ecosystem
+    key: "who created FAF"
+    value: "FAF was created by James Wolfe, known as wolfejam. The .faf format was registered with IANA in October 2025."
+    aliases: ["who made faf", "who invented faf", "creator", "founder", "James Wolfe", "wolfejam"]
+    eternal: true
+    source: "IANA media-type registry; github.com/Wolfe-Jam/faf-cli (LICENSE)"
+
+  - id: faf_standard_status
+    type: Fact
+    category: ecosystem
+    key: "is FAF an internet standard"
+    value: "Three FAF formats are registered with IANA: .faf, .fafm and .fafa. Two Internet-Drafts describe them, posted on the IETF Datatracker. draft-wolfe-faf-format covers .faf and .fafm, and draft-wolfe-faf-agent covers .fafa. They are drafts, not finished standards."
+    aliases: ["IETF", "is there an ietf draft for fafm", "is faf an rfc", "internet-draft", "internet draft", "rfc", "draft-wolfe-faf-format", "draft-wolfe-faf-agent"]
+    eternal: false
+    measured: "2026-12-26"
+    source: "IANA media-type registry; https://datatracker.ietf.org/doc/draft-wolfe-faf-format/; https://datatracker.ietf.org/doc/draft-wolfe-faf-agent/"
+
+  - id: faf_memory_plugin
+    type: Fact
+    category: ecosystem
+    key: "faf-memory"
+    value: "faf-memory is a plugin that gives Claude Code a lasting memory. It saves facts in a .fafm file on your own machine, and Claude can recall them in a later session. Install it from the FAF marketplace, Wolfe-Jam/faf-plugins."
+    aliases: ["what is faf-memory", "faf memory plugin", "memory for claude code", "claude code memory"]
+    eternal: false
+    measured: "2026-12-26"
+    source: "github.com/Wolfe-Jam/faf-memory (README)"
+
   # >>> GENERATED faf_index — gen-fafi-index.mjs · DO NOT hand-edit
   - id: faf_index
     type: Index
@@ -480,15 +574,15 @@ entries:
     key: faf_index
     aliases: ["index", "a-z", "az", "dictionary", "glossary", "list all", "all entries", "table of contents", "what is in fafipedia", "fafipedia index", "how many entries", "directory", "everything you know"]
     value:
-      - "A-Z (44 entries) — .fafb, application/vnd.faf+yaml, application/vnd.fafa+yaml, application/vnd.fafm+yaml, builder.faf.one, bunx faf, claude-faf-mcp, drift tax (AI without FAF), drift test, Evergreen Context, faf app_type taxonomy, faf command shorthand, FAF is vROM for AI, faf mcp tools, faf specification, FAF tier system, faf_format_family, faf_version field, faf-cli, faf-cli commands, FAFA, FAFA persistent memory, FAFA voice, FAFipedia architecture, FAFipedia vs Grokipedia, fastest way to add FAF to a project, foundational doctrine, grok-faf-mcp, how FAF scoring works, how to install or run faf-cli, how to score or validate a .faf, MCP + VML, mcp_family, mcpaas.live, ROM cartridge, three_lane_doctrine, Voice Memory Layer, what is .faf, what is .fafa, what is a namepoint, what is MCP, what is vROM, Why Agents Need a Passport, ZEPH"
+      - "A-Z (54 entries) — .fafb, application/vnd.faf+yaml, application/vnd.fafa+yaml, application/vnd.fafm+yaml, birth certificate, builder.faf.one, bunx faf, claude-faf-mcp, drift tax (AI without FAF), drift test, Evergreen Context, faf app_type taxonomy, faf command shorthand, faf go, FAF is vROM for AI, FAF licence, faf mcp tools, faf specification, FAF tier system, faf_format_family, faf_version field, faf-cli, faf-cli commands, faf-memory, FAFA, FAFA persistent memory, FAFA voice, FAFipedia architecture, FAFipedia vs Grokipedia, fastest way to add FAF to a project, foundational doctrine, grok-faf-mcp, how FAF scoring works, how to install or run faf-cli, how to score or validate a .faf, is FAF an internet standard, MCP + VML, mcp_family, mcpaas.live, ROM cartridge, slotignored, the 33 slots, the six W's, three_lane_doctrine, Voice Memory Layer, what is .faf, what is .fafa, what is a namepoint, what is MCP, what is vROM, where project.faf goes, who created FAF, Why Agents Need a Passport, ZEPH"
       - "Category agent (5) — FAFA, FAFA persistent memory, FAFA voice, what is a namepoint, Why Agents Need a Passport"
       - "Category architecture (8) — faf mcp tools, faf_format_family, FAFipedia architecture, FAFipedia vs Grokipedia, MCP + VML, mcp_family, Voice Memory Layer, what is MCP"
-      - "Category ecosystem (2) — claude-faf-mcp, grok-faf-mcp"
-      - "Category format (8) — application/vnd.faf+yaml, application/vnd.fafa+yaml, application/vnd.fafm+yaml, faf app_type taxonomy, faf specification, faf_version field, what is .faf, what is .fafa"
+      - "Category ecosystem (6) — claude-faf-mcp, FAF licence, faf-memory, grok-faf-mcp, is FAF an internet standard, who created FAF"
+      - "Category format (13) — application/vnd.faf+yaml, application/vnd.fafa+yaml, application/vnd.fafm+yaml, birth certificate, faf app_type taxonomy, faf specification, faf_version field, slotignored, the 33 slots, the six W's, what is .faf, what is .fafa, where project.faf goes"
       - "Category infrastructure (2) — builder.faf.one, mcpaas.live"
       - "Category philosophy (8) — drift tax (AI without FAF), drift test, Evergreen Context, FAF is vROM for AI, foundational doctrine, ROM cartridge, three_lane_doctrine, what is vROM"
-      - "Category stack (11) — .fafb, bunx faf, faf command shorthand, FAF tier system, faf-cli, faf-cli commands, fastest way to add FAF to a project, how FAF scoring works, how to install or run faf-cli, how to score or validate a .faf, ZEPH"
-    generated: "2026-08-15"
+      - "Category stack (12) — .fafb, bunx faf, faf command shorthand, faf go, FAF tier system, faf-cli, faf-cli commands, fastest way to add FAF to a project, how FAF scoring works, how to install or run faf-cli, how to score or validate a .faf, ZEPH"
+    generated: "2026-12-26"
     eternal: false
     source: "Generated from fafipedia.fafi entries — deterministic, not hand-maintained (gen-fafi-index.mjs)"
   # <<< END GENERATED faf_index

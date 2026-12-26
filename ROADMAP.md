@@ -14,8 +14,9 @@ out for first-class public visibility.
 - [x] **Step 1** — Repo created (`Wolfe-Jam/fafipedia`, public, MIT)
 - [x] **Step 2** — Copy `fafipedia.fafi` + `substrate.fafi` + validation
       tooling + README + `project.faf` + `docs/README.fafa`
-- [ ] **Step 3** — Swap `FAFIPEDIA_URL` + `SUBSTRATE_BUNDLE_URL` in
-      `FAF-Voice/direct-xai/api/grok-agent.js` to read from this repo
+- [x] **Step 3** — FAFA reads `fafipedia.fafi` from this repo.
+      `substrate.fafi` stays in `faf-agent-public`, beside its daily build;
+      the old copy here is tagged `archive/substrate-fafi-2026-05-20`
 - [ ] **Step 4** — Extend the `faf-agent` `#16` mirror to dual-write
       (or retire it once source-of-truth moves here)
 - [ ] **Step 5** — Retire the copies in `faf-agent` once source-of-truth

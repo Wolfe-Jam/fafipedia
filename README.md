@@ -49,9 +49,10 @@ See [`docs/README.fafa`](docs/README.fafa) for integration patterns.
 
 ## Layout
 - `fafipedia.fafi` — curated typed entries (Fact / Procedure / Index)
-- `substrate.fafi` — README-as-substrate bundle (built daily from canonical FAF-family READMEs)
 - `.fafipedia/` — schema + linter + validate orchestrator
 - `docs/README.fafa` — agent-targeted consumption README
+
+The daily snapshot of the FAF-family READMEs is in [`faf-agent-public`](https://github.com/Wolfe-Jam/faf-agent-public/blob/main/substrate.fafi).
 
 ## License
 MIT — see [LICENSE](LICENSE).

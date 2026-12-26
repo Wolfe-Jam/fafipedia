@@ -11,8 +11,8 @@ Contributions follow the curation gate below.
 - **Index entries** (generated A-Z directories — derived, not authored)
 
 Per-entity content (one entry per `*-faf-mcp` repo, etc.) **does not** go
-here. The README-as-substrate bundle (`substrate.fafi`) reaches those
-READMEs directly. See [`docs/README.fafa`](docs/README.fafa).
+here. The daily README snapshot, [`substrate.fafi`](https://github.com/Wolfe-Jam/faf-agent-public/blob/main/substrate.fafi)
+in `faf-agent-public`, covers those READMEs. See [`docs/README.fafa`](docs/README.fafa).
 
 ## Entry shape (canonical)
 
@@ -66,8 +66,6 @@ validation are not merged.
 
 - `fafipedia.fafi` — canonical curated entries (this is where authored
   facts live)
-- `substrate.fafi` — generated from canonical READMEs by a build script;
-  **do not edit by hand**
 - `docs/README.fafa` — agent-targeted consumption guide
 
 ## Tier symbols

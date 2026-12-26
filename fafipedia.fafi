@@ -507,7 +507,7 @@ entries:
     category: stack
     key: "faf go"
     value: "faf go is a short interview about your project. It asks for the goal and the six W's, one at a time, and suggests answers from your repo. It records only what you confirm."
-    aliases: ["what does faf go do", "the interview", "interview", "guided questions"]
+    aliases: ["what does faf go do", "what is faf go", "fill the human slots", "the interview", "interview", "guided questions"]
     eternal: true
     source: "github.com/Wolfe-Jam/faf-cli (docs/COMMANDS.md)"
 
@@ -527,13 +527,13 @@ entries:
     value: "project.faf goes in the main folder of your project, beside the README. There is one per project."
     aliases: ["where does project.faf go", "where do i put project.faf", "project.faf location", "which folder"]
     eternal: true
-    source: "FAF doctrine (project.faf lives beside the README)"
+    source: "github.com/Wolfe-Jam/faf/SPECIFICATION.md; github.com/Wolfe-Jam/faf-cli (README)"
 
   - id: faf_licence
     type: Fact
     category: ecosystem
     key: "FAF licence"
-    value: "Yes. The .faf format and faf-cli are open source, under the MIT licence. faf-cli is free."
+    value: "The .faf format and faf-cli are open source, under the MIT licence. faf-cli is free."
     aliases: ["license", "licence", "is faf free", "open source", "MIT", "how much does it cost"]
     eternal: true
     source: "github.com/Wolfe-Jam/faf (LICENSE); github.com/Wolfe-Jam/faf-cli (LICENSE)"
@@ -551,8 +551,8 @@ entries:
     type: Fact
     category: ecosystem
     key: "is FAF an internet standard"
-    value: "Three FAF formats are registered with IANA: .faf, .fafm and .fafa. Two Internet-Drafts describe them at the IETF. They are drafts, not finished standards: draft-wolfe-faf-format and draft-wolfe-faf-agent."
-    aliases: ["IETF", "internet-draft", "internet draft", "rfc", "draft-wolfe-faf-format", "draft-wolfe-faf-agent"]
+    value: "Three FAF formats are registered with IANA: .faf, .fafm and .fafa. Two Internet-Drafts describe them, posted on the IETF Datatracker. draft-wolfe-faf-format covers .faf and .fafm, and draft-wolfe-faf-agent covers .fafa. They are drafts, not finished standards."
+    aliases: ["IETF", "is there an ietf draft for fafm", "is faf an rfc", "internet-draft", "internet draft", "rfc", "draft-wolfe-faf-format", "draft-wolfe-faf-agent"]
     eternal: false
     measured: "2026-12-26"
     source: "IANA media-type registry; https://datatracker.ietf.org/doc/draft-wolfe-faf-format/; https://datatracker.ietf.org/doc/draft-wolfe-faf-agent/"

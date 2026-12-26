@@ -83,7 +83,7 @@ entries:
     type: Fact
     category: format
     key: what is .fafa
-    value: "A .fafa file is an agent's identity card. It says who the agent is, what it may do, and where to reach it. The usual file name is agent.fafa. See a live one at https://faf.one/.well-known/fafa."
+    value: "A .fafa file is an agent's identity card. It says who the agent is, what it may do, and where to reach it. The usual file name is agent.fafa. It works alongside AGENTS.md, A2A Agent Cards and MCP server cards. See a live one at https://faf.one/.well-known/fafa."
     aliases: ["fafa", "what is fafa", "agent card format", "agent.fafa", "fafa format", "what is the fafa format"]
     eternal: true
     source: "github.com/Wolfe-Jam/faf/AGENT-FORMAT.md; DOI 10.5281/zenodo.21951641"
@@ -121,7 +121,7 @@ entries:
     type: Fact
     category: architecture
     key: faf mcp tools
-    value: "FAFA's own MCP server, faf-agent-mcp, has six tools: ask, cite, etch_memory, recall_memory, validate_faf and score_faf. In version 0.1.4, the last two point to faf-cli. The hosted FAFA also uses fafipedia_query."
+    value: "FAFA has its own MCP server, faf-agent-mcp. Its tools are ask, cite, etch_memory, recall_memory, validate_faf and score_faf. In version 0.1.4, the last two point to faf-cli. The hosted FAFA also uses fafipedia_query."
     aliases: ["faf mcp tools", "mcp tools", "list mcp tools", "what mcp tools", "faf agent tools", "fastmcp tools", "how many mcp tools"]
     eternal: false
     measured: "2026-12-24"
@@ -176,7 +176,7 @@ entries:
     type: Fact
     category: architecture
     key: mcp_family
-    value: "FAF has five MCP servers: claude-faf-mcp for Claude, grok-faf-mcp for Grok, gemini-faf-mcp for Gemini, faf-mcp for Cursor and other IDEs, and rust-faf-mcp for Rust. The hosted platform is MCPaaS, at mcpaas.live."
+    value: "The FAF MCP servers are claude-faf-mcp for Claude, grok-faf-mcp for Grok, gemini-faf-mcp for Gemini, faf-mcp for Cursor and other IDEs, and rust-faf-mcp for Rust. The hosted platform is MCPaaS, at mcpaas.live."
     aliases: ["faf mcp servers", "list the faf mcp servers", "which mcp servers does faf have", "faf mcp family"]
     eternal: true
     source: "FAF ecosystem"
@@ -405,7 +405,7 @@ entries:
     type: Fact
     category: agent
     key: FAFA persistent memory
-    value: "FAFA can remember. Ask FAFA to remember a fact about FAF, and recall it in a later session, on another device or with another model. The memory is kept on mcpaas.live, under your namepoint."
+    value: "FAFA can remember. Ask FAFA to remember a fact about FAF, and recall it in a later session. The memory is kept on mcpaas.live, under your namepoint."
     aliases: ["does it remember me", "remember across sessions"]
     eternal: true
     source: "FAF-Voice api/grok-agent.js; fafa-memory-deploy-order"
@@ -468,7 +468,7 @@ entries:
     type: Fact
     category: format
     key: faf_version field
-    value: "The faf_version field says which generation of the format a .faf file was written in. Files written today say 3.0. The tool that creates the file sets it, so you never need to. Tools must ignore fields they don't know, so older and newer files stay readable."
+    value: "The faf_version field says which generation of the format a .faf file was written in. Files written today say 3.0. The tool that creates the file sets it, so you never need to. Extra fields are allowed, so older and newer files stay readable."
     aliases: ["faf_version", "faf version", "what is faf_version", ".faf version", "format version", "faf version field", "what version is my faf", "faf_version field"]
     eternal: true
     source: "github.com/Wolfe-Jam/faf (SPECIFICATION.md — faf_version + parser requirements)"

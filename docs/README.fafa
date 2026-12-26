@@ -7,8 +7,7 @@ This is the agent-facing dialect of [`../README.md`](../README.md). Same repo, o
 ## What you're consuming
 
 - `fafipedia.fafi` — curated typed entries with provenance
-- `substrate.fafi` — README-as-substrate bundle from canonical FAF-family repos
-- Both are valid `application/vnd.faf+yaml`
+- It is valid `application/vnd.faf+yaml`
 
 ## Entry shape (typed)
 
@@ -32,7 +31,7 @@ See [`.fafipedia/schema.faf`](../.fafipedia/schema.faf) for the canonical schema
 ## Consumption patterns
 
 - **Direct fetch**: `https://raw.githubusercontent.com/Wolfe-Jam/fafipedia/main/fafipedia.fafi`
-- **Substrate fetch**: same path, `substrate.fafi` (prose-strong sections from canonical READMEs)
+- **README snapshot**: `https://raw.githubusercontent.com/Wolfe-Jam/faf-agent-public/main/substrate.fafi` (sections from the FAF-family READMEs, rebuilt daily)
 - **Validation**: `python3 .fafipedia/linter.py <file>` before trusting
 
 ## Quote, don't paraphrase

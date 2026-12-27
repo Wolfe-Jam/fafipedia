@@ -1,0 +1,43 @@
+name: check-facts
+
+# Do FAFipedia's facts still match their sources? Runs every Monday.
+# Reports only: a red run means a fact needs a person to look at it.
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - fafipedia.fafi
+      - .fafipedia/check-facts.py
+      - .github/workflows/check-facts.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check-facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pyyaml and the published faf-cli
+        run: |
+          pip install pyyaml
+          mkdir -p "$RUNNER_TEMP/faf"
+          npm install --prefix "$RUNNER_TEMP/faf" --ignore-scripts --no-audit --no-fund faf-cli@latest
+
+      - name: Compare facts with their sources
+        env:
+          FAF_CLI: ${{ runner.temp }}/faf
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .fafipedia/check-facts.py

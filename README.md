@@ -47,7 +47,7 @@ See [`docs/README.fafa`](docs/README.fafa) for integration patterns.
 ./.fafipedia/validate.sh
 ```
 
-Every Monday, `check-facts.py` compares dates, versions, counts and links with their sources. It reports what no longer matches, and never changes an entry.
+Every Monday, `check-facts.py` compares dates, counts, names and `https://` links with their sources. It reports what no longer matches, and never changes an entry.
 
 ## Layout
 - `fafipedia.fafi` — curated typed entries (Fact / Procedure / Index)

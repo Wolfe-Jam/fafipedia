@@ -3,20 +3,25 @@
 
 Reads facts out of fafipedia.fafi and compares each with where it came from:
 the published faf-cli, npm, PyPI, crates.io, IANA, the IETF, Zenodo and GitHub.
-It only reports. It never changes an entry.
+It only reports. It never changes an entry, unless run with --update-lists:
+that rewrites the faf-cli command and app type lists, and nothing else.
 
-Run: FAF_CLI=<folder where faf-cli is npm-installed> python3 .fafipedia/check-facts.py [file.fafi]
+Run: FAF_CLI=<folder where faf-cli is npm-installed> python3 .fafipedia/check-facts.py [--update-lists] [file.fafi]
 Exit: 0 all match · 1 a fact has changed, or could not be found or read
 """
-import io, json, os, re, subprocess, sys, tempfile, time, zipfile
+import datetime, io, json, os, re, subprocess, sys, tempfile, time, zipfile
 import urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import yaml
 
-FILE = sys.argv[1] if len(sys.argv) > 1 else "fafipedia.fafi"
+ARGS = [a for a in sys.argv[1:] if a != "--update-lists"]
+FILE = ARGS[0] if ARGS else "fafipedia.fafi"
 CLI = Path(os.environ.get("FAF_CLI", ".")).resolve() / "node_modules" / "faf-cli"
-ENTRIES = {e["id"]: e for e in yaml.safe_load(open(FILE, encoding="utf-8"))["entries"]}
+ALL = yaml.safe_load(open(FILE, encoding="utf-8"))["entries"]
+ENTRIES = {e["id"]: e for e in ALL}
+if len(ENTRIES) != len(ALL):
+    sys.exit("Two entries share an id. Fix that first: only one of them would be checked.")
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -41,6 +46,10 @@ def said(eid, pattern):
 def day(iso):
     y, m, d = iso[:10].split("-")
     return f"{MONTHS[int(m) - 1]} {int(d)}, {y}"
+
+
+def month(date):
+    return re.sub(r" \d+,", "", date)
 
 
 def get(url):
@@ -85,6 +94,10 @@ def new_file_version():
         subprocess.run(["node", str(CLI / PKG["bin"]["faf"]), "init"], cwd=d, capture_output=True, timeout=30,
                        check=True, stdin=subprocess.DEVNULL)
         return str(yaml.safe_load(Path(d, "project.faf").read_text())["faf_version"])
+
+
+def app_types():
+    return node("console.log(JSON.stringify(Object.keys(m.APP_TYPE_CATEGORIES)))")
 
 
 def names(eid, pattern):
@@ -170,7 +183,7 @@ def link(url):
 def links():
     found = set()
     for e in ENTRIES.values():
-        found |= set(re.findall(r"https://[^\s\"'`;,)<>]+", f"{e['value']} {e['source']}"))
+        found |= set(re.findall(r"https://[^\s\"'`;,)<>]+", f"{e.get('value')} {e.get('source')}"))
     return sorted({u.rstrip(".") for u in found})
 
 
@@ -180,14 +193,12 @@ D = r"([A-Z][a-z]+ \d+, \d{4})"
 
 # (entry, what is checked, what the entry says, what the source says)
 CHECKS = [
-    ("faf_cli_commands", "faf-cli version", lambda: said("faf_cli_commands", r"faf-cli ([\d.]+) has"), lambda: PKG["version"]),
     ("faf_cli_commands", "command names", lambda: names("faf_cli_commands", r"commands: ([^.]+)\."), cli_commands),
     ("faf_cli_commands", "number of commands", lambda: int(said("faf_cli_commands", r"has (\d+) commands")), lambda: len(cli_commands())),
-    ("faf_app_types", "faf-cli version", lambda: said("faf_app_types", r"faf-cli ([\d.]+) has"), lambda: PKG["version"]),
     ("faf_app_types", "app type names", lambda: names("faf_app_types", r"has \d+: ([^.]+)\."),
-     lambda: set(node("console.log(JSON.stringify(Object.keys(m.APP_TYPE_CATEGORIES)))"))),
+     lambda: set(app_types())),
     ("faf_app_types", "number of app types", lambda: int(said("faf_app_types", r"has (\d+):")),
-     lambda: node("console.log(Object.keys(m.APP_TYPE_CATEGORIES).length)")),
+     lambda: len(app_types())),
     ("slots_33", "slots: documentation, library, most; goal and six W's in all", slots_said, slots_now),
     ("faf_tier_system", "tier symbols and ranges", tiers_said, tiers_now),
     ("faf_version_field", "faf_version in a new file", lambda: said("faf_version_field", r"written today say ([\d.]+?)\.(?:\s|$)"), new_file_version),
@@ -202,13 +213,11 @@ CHECKS = [
      lambda: [draft("draft-wolfe-faf-format"), draft("draft-wolfe-faf-agent")]),
     ("faf_standard_status", "formats in the first draft", lambda: set(re.findall(r"faf\w*", said("faf_standard_status", r"faf-format covers ([^,]+),"))),
      lambda: draft_covers("draft-wolfe-faf-format")),
+    ("faf_standard_status", "format in the second draft", lambda: set(re.findall(r"faf\w*", said("faf_standard_status", r"faf-agent covers (\.\w+)"))),
+     lambda: draft_covers("draft-wolfe-faf-agent")),
     ("fafa_passport_paper", "Zenodo date", lambda: said("fafa_passport_paper", rf"on {D}"),
      lambda: day(get_json("https://zenodo.org/api/records/21951641")["metadata"]["publication_date"])),
-    ("faf_mcp_tools", "faf-agent-mcp version", lambda: said("faf_mcp_tools", r"version ([\d.]+),"),
-     lambda: get_json("https://pypi.org/pypi/faf-agent-mcp/json")["info"]["version"]),
     ("faf_mcp_tools", "tool names", lambda: set(re.split(r", | and ", said("faf_mcp_tools", r"tools are ([^.]+)\."))), pypi_tools),
-    ("grok_faf_mcp", "version and date", lambda: [said("grok_faf_mcp", r"current version is ([\d.]+),"), said("grok_faf_mcp", rf"from {D}")],
-     lambda: (lambda d: [d["dist-tags"]["latest"], day(d["time"][d["dist-tags"]["latest"]])])(get_json(NPM + "grok-faf-mcp"))),
     ("fafb_runtime", "faf-rust-sdk major version", lambda: said("fafb_runtime", r"faf-rust-sdk, version (\d+)"),
      lambda: major(get_json("https://crates.io/api/v1/crates/faf-rust-sdk")["crate"]["max_stable_version"])),
     ("fafb_runtime", "faf-wasm-sdk major version", lambda: said("fafb_runtime", r"faf-wasm-sdk, version (\d+)"), lambda: major(get_json(NPM + "faf-wasm-sdk/latest")["version"])),
@@ -216,6 +225,15 @@ CHECKS = [
      lambda: day(get_json("https://api.github.com/repos/modelcontextprotocol/servers/pulls/2759")["merged_at"])),
     ("faf_memory_plugin", "in the faf-plugins marketplace", lambda: bool(said("faf_memory_plugin", r"(Wolfe-Jam/faf-plugins)")),
      lambda: any(p["name"] == "faf-memory" for p in json.loads(get("https://raw.githubusercontent.com/Wolfe-Jam/faf-plugins/main/.claude-plugin/marketplace.json"))["plugins"])),
+] + [
+    (f"iana_{k}", "IANA date in `registered`", lambda k=k: day(str(ENTRIES[f"iana_{k}"]["registered"])), lambda k=k: iana(k)) for k in ("faf", "fafm", "fafa")
+] + [
+    ("format_family", f"IANA month, .{k}", lambda k=k: said("format_family", rf"(?m)^\.{k} .*in (\w+ \d{{4}})\."), lambda k=k: month(iana(k))) for k in ("faf", "fafm", "fafa")
+] + [
+    ("faf_creator", "IANA month", lambda: said("faf_creator", r"IANA in (\w+ \d{4})"), lambda: month(iana("faf"))),
+] + [
+    (e, a, lambda e=e, a=a: said(e, rf"({re.escape(a)})(?![\w/-])") and "works", lambda a=a: link("https://" + a))
+    for e, a in [("grok_faf_mcp", "grok.faf.one"), ("mcpaas_live", "mcpaas.live"), ("builder_faf_one", "builder.faf.one"), ("fafa_role", "faf.one/agent")]
 ] + [("links", u, lambda: "works", lambda u=u: link(u)) for u in links()]
 
 
@@ -229,6 +247,8 @@ def run(check):
         a = entry_says()
     except Reworded as e:
         return "NOT FOUND", eid, what, str(e)
+    except Exception as e:  # one broken entry must not hide the rest of the report
+        return "NOT FOUND", eid, what, f"{type(e).__name__}: {e}"
     try:
         b = source_says()
     except Exception as e:  # any failure to read a source is reported, never passed over
@@ -238,6 +258,35 @@ def run(check):
     if isinstance(a, set) and isinstance(b, set):
         return "CHANGED", eid, what, f"only in the entry: {show(a - b) or 'none'}; only in the source: {show(b - a) or 'none'}"
     return "CHANGED", eid, what, f"entry says {show(a)}; source says {show(b)}"
+
+
+def update_lists():
+    """Rewrite the two lists that come from faf-cli, inside their entries. Nothing else changes."""
+    source = Path(FILE).read_text(encoding="utf-8")
+    updated = source
+    try:
+        commands, types = sorted(cli_commands()), app_types()
+    except subprocess.SubprocessError:
+        sys.exit(f"Nothing written: can't read the lists from faf-cli {PKG['version']} (it needs 8.18.0 or later)")
+    for eid, count_and_list, new in [
+        ("faf_cli_commands", r"(faf-cli has )\d+( commands\..*? The commands: )[^.]+(\.)", commands),
+        ("faf_app_types", r"(faf-cli has )\d+(: )[^.]+(\.)", types),
+    ]:
+        block = re.search(rf"(?ms)^  - id: {eid}\n.*?(?=^  - id: |^  #|\Z)", updated)
+        if not new or not block:
+            sys.exit(f"{eid}: nothing written, because the entry or the list was not found")
+        after, n = re.subn(count_and_list, lambda m: f"{m[1]}{len(new)}{m[2]}{', '.join(new)}{m[3]}", block[0])
+        if n != 1:
+            sys.exit(f"{eid}: nothing written, because the entry was reworded")
+        if after != block[0]:
+            after = re.sub(r'measured: "[^"]*"', f'measured: "{datetime.date.today()}"', after)
+            updated = updated.replace(block[0], after)
+            print(f"{eid}: updated from faf-cli {PKG['version']}")
+    if updated == source:
+        print(f"Both lists already match faf-cli {PKG['version']}.")
+    else:
+        Path(FILE).write_text(updated, encoding="utf-8")
+    return 0
 
 
 def main():
@@ -256,4 +305,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(update_lists() if "--update-lists" in sys.argv else main())

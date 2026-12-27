@@ -111,7 +111,7 @@ entries:
     type: Fact
     category: stack
     key: faf-cli commands
-    value: "faf-cli 8.18.0 has 39 commands. Typing `faf` on its own is the same as `faf auto`. For help, run `faf --help`. The commands: ai, auto, bench, card, cards, check, clear, compile, conductor, context, convert, decompile, demo, diff, dna, drift, edit, export, formats, git, go, hash, hooks, info, init, log, loop, memory, migrate, pro, refresh, score, search, server-card, share, show, sync, taf, wjttc."
+    value: "faf-cli has 39 commands. Typing `faf` on its own is the same as `faf auto`. For help, run `faf --help`. The commands: ai, auto, bench, card, cards, check, clear, compile, conductor, context, convert, decompile, demo, diff, dna, drift, edit, export, formats, git, go, hash, hooks, info, init, log, loop, memory, migrate, pro, refresh, score, search, server-card, share, show, sync, taf, wjttc."
     aliases: ["faf cli commands", "faf commands", "faf-cli commands", "list faf commands", "what commands does faf have", "cli command list", "faf command list", "how many faf commands"]
     eternal: false
     measured: "2026-12-24"
@@ -121,7 +121,7 @@ entries:
     type: Fact
     category: architecture
     key: faf mcp tools
-    value: "FAFA has its own MCP server, faf-agent-mcp. Its tools are ask, cite, etch_memory, recall_memory, validate_faf and score_faf. In version 0.1.4, the last two point to faf-cli. The hosted FAFA also uses fafipedia_query."
+    value: "FAFA has its own MCP server, faf-agent-mcp. Its tools are ask, cite, etch_memory, recall_memory, validate_faf and score_faf. The last two point to faf-cli. The hosted FAFA also uses fafipedia_query."
     aliases: ["faf mcp tools", "mcp tools", "list mcp tools", "what mcp tools", "faf agent tools", "fastmcp tools", "how many mcp tools"]
     eternal: false
     measured: "2026-12-24"
@@ -131,7 +131,7 @@ entries:
     type: Fact
     category: format
     key: faf app_type taxonomy
-    value: "The app type says what kind of project it is, and so which slots count. faf-cli 8.18.0 has 30: jira, documentation, intent, encyclopedia, skills, agent-plugin, cli, skills-plugin, library, sdk, wasm, html, server-card, frontend, website, mobile, app, extension, mcp, mcp-database, mcp-stateless, backend, data-science, fullstack, svelte, framework, monorepo-root, mcpaas, saas, enterprise. About is a repo role, not an app type."
+    value: "The app type says what kind of project it is, and so which slots count. faf-cli has 30: jira, documentation, intent, encyclopedia, skills, agent-plugin, cli, skills-plugin, library, sdk, wasm, html, server-card, frontend, website, mobile, app, extension, mcp, mcp-database, mcp-stateless, backend, data-science, fullstack, svelte, framework, monorepo-root, mcpaas, saas, enterprise. About is a repo role, not an app type."
     aliases: ["faf app types", "app types", "app_type", "application types", "project types", "what app types", "list app types", "how many app types"]
     eternal: false
     measured: "2026-12-24"
@@ -185,7 +185,7 @@ entries:
     type: Fact
     category: ecosystem
     key: grok-faf-mcp
-    value: "grok-faf-mcp was the first MCP server for xAI Grok. It gives Grok persistent project context from a URL, with nothing to set up. Its origin line: \"Grok asked for MCP on a URL. This is it.\" The current version is 2.3.0, from December 16, 2026. It runs on Cloudflare Workers. Find it at grok.faf.one, on npm, and on the MCP Registry as one.faf/grok-faf-mcp."
+    value: "grok-faf-mcp was the first MCP server for xAI Grok. It gives Grok persistent project context from a URL, with nothing to set up. Its origin line: \"Grok asked for MCP on a URL. This is it.\" It runs on Cloudflare Workers. Find it at grok.faf.one, on npm, and on the MCP Registry as one.faf/grok-faf-mcp."
     aliases: ["grok-faf-mcp", "grok mcp", "first mcp for grok", "grok mcp server", "what is grok-faf-mcp", "tell me about grok-faf-mcp", "the grok mcp", "xai grok mcp", "grok faf mcp"]
     eternal: false
     measured: "2026-12-24"
@@ -224,7 +224,7 @@ entries:
     type: Fact
     category: stack
     key: faf-cli
-    value: "faf-cli is the main FAF tool. It is built with Bun, and also runs on Node 22 or later."
+    value: "faf-cli is the main FAF tool. It is built with Bun, and also runs on Node 22 or later. The latest version is on npm."
     aliases: ["what is faf-cli", "does faf-cli need bun", "does faf-cli run on node"]
     eternal: true
     source: "github.com/Wolfe-Jam/faf-cli"
